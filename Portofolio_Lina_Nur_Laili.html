@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio Lina Nur Laili</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12302E;
+    --ink-2:#1B403D;
+    --paper:#EEF1EC;
+    --paper-2:#E4E9E1;
+    --card:#FBFBF8;
+    --accent:#E2A63B;
+    --accent-dim:#EFCE94;
+    --plum:#733A57;
+    --plum-dim:#F1E1EA;
+    --muted:#5C7873;
+    --line: rgba(18,48,46,0.14);
+    --text:#16211F;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; margin:0; color:var(--ink); }
+  a{ color:inherit; }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 28px; }
+  section{ padding:96px 0; }
+
+  /* ---------- NAV ---------- */
+  #nav{
+    position:fixed; top:18px; left:50%; transform:translateX(-50%);
+    z-index:100;
+    background:rgba(18,48,46,0.92);
+    backdrop-filter: blur(6px);
+    border-radius:999px;
+    padding:8px 10px;
+    display:flex; gap:2px;
+    box-shadow:0 8px 24px rgba(18,48,46,0.25);
+    max-width:94vw;
+    overflow-x:auto;
+  }
+  #nav a{
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.04em;
+    color:#CFE0DC;
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:999px;
+    white-space:nowrap;
+    transition:background 0.25s, color 0.25s;
+  }
+  #nav a:hover{ color:#fff; }
+  #nav a.active{ background:var(--accent); color:var(--ink); font-weight:700; }
+  #nav a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    background:
+      radial-gradient(circle at 82% 12%, rgba(226,166,59,0.16), transparent 45%),
+      radial-gradient(circle at 8% 92%, rgba(115,58,87,0.14), transparent 40%),
+      var(--ink);
+    color:#F3F6F4;
+    position:relative;
+    overflow:hidden;
+    padding-top:80px;
+  }
+  #hero .stamp{
+    position:absolute; top:120px; right:60px;
+    width:132px; height:132px;
+    border:2px solid rgba(226,166,59,0.55);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-14deg);
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--accent-dim);
+    text-align:center;
+    line-height:1.4;
+    opacity:0.85;
+  }
+  @media (max-width:860px){ #hero .stamp{ display:none; } }
+  .kicker{
+    font-family:'Space Mono', monospace;
+    font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--accent-dim); margin-bottom:18px; display:block;
+  }
+  #hero h1{
+    font-size:clamp(30px, 8.4vw, 72px);
+    font-weight:600;
+    color:#fff;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    white-space:nowrap;
+  }
+  @media (max-width:380px){
+    #hero h1{ font-size:clamp(24px, 8.6vw, 72px); }
+  }
+  #role-line{
+    margin-top:22px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(20px, 3vw, 30px);
+    color:var(--accent-dim);
+    min-height:1.6em;
+  }
+  #role-line .cursor{
+    display:inline-block; width:2px; background:var(--accent-dim);
+    margin-left:2px; animation:blink 1s step-start infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+  #hero p.desc{
+    max-width:600px; margin-top:26px;
+    color:#C9D7D3; font-size:15.5px;
+  }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:38px; }
+  .btn{
+    font-family:'Inter', sans-serif; font-weight:600; font-size:14px;
+    padding:14px 24px; border-radius:999px; border:1.5px solid transparent;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    cursor:pointer; transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  .btn-primary{ background:var(--accent); color:var(--ink); }
+  .btn-primary:hover{ box-shadow:0 10px 24px rgba(226,166,59,0.35); }
+  .btn-ghost{ border-color:rgba(255,255,255,0.35); color:#fff; }
+  .btn-ghost:hover{ background:rgba(255,255,255,0.08); }
+
+  .contact-chips{ display:flex; gap:22px; flex-wrap:wrap; margin-top:48px; }
+  .contact-chips a{
+    display:flex; align-items:center; gap:8px;
+    font-family:'Space Mono', monospace; font-size:12.5px;
+    color:#CFE0DC; text-decoration:none; border-bottom:1px solid transparent;
+  }
+  .contact-chips a:hover{ color:#fff; border-color:var(--accent); }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{ margin-bottom:52px; max-width:640px; }
+  .sec-head h2{ font-size:clamp(28px,4vw,42px); margin-top:10px; }
+  .sec-head p{ color:var(--muted); margin-top:14px; font-size:15px; }
+
+  /* ---------- ABOUT ---------- */
+  #about{ background:var(--paper); }
+  .about-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap:56px; align-items:start; }
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-text p{ font-size:16.5px; color:var(--text); }
+  .about-text p + p{ margin-top:16px; }
+  .stat-stack{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .stat-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 20px;
+  }
+  .stat-card .num{ font-family:'Fraunces', serif; font-size:36px; color:var(--ink); font-weight:600; }
+  .stat-card .label{ font-family:'Space Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:0.04em; margin-top:6px; }
+
+  /* ---------- DOSSIER / EXPERIENCE CARDS ---------- */
+  #experience{ background:var(--paper-2); }
+  .file-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:18px; }
+  @media (max-width:760px){ .file-grid{ grid-template-columns:1fr; } }
+  .file{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius: 4px 16px 16px 16px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 2px 0 rgba(18,48,46,0.05);
+  }
+  .file-tab{
+    position:absolute; top:0; left:22px;
+    background:var(--ink);
+    color:var(--accent-dim);
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    padding:5px 12px 6px;
+    border-radius:0 0 8px 8px;
+  }
+  .file button.file-toggle{
+    width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    padding:38px 24px 22px; font-family:inherit; color:inherit;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .file button.file-toggle:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  .file-title{ display:flex; align-items:center; gap:14px; }
+  .file-icon{
+    width:44px; height:44px; border-radius:50%;
+    background:var(--paper-2);
+    display:flex; align-items:center; justify-content:center;
+    font-size:19px; flex-shrink:0;
+  }
+  .file-heading h3{ font-size:19px; }
+  .file-heading .period{ font-family:'Space Mono', monospace; font-size:11px; color:var(--muted); margin-top:4px; display:block; }
+  .chevron{ font-size:20px; color:var(--muted); transition:transform 0.3s ease; flex-shrink:0; }
+  .file.open .chevron{ transform:rotate(180deg); }
+  .file-detail{
+    max-height:0; overflow:hidden; transition:max-height 0.4s ease;
+    padding:0 24px;
+  }
+  .file.open .file-detail{ padding-bottom:26px; }
+  .file-detail ul{ margin:0; padding-left:18px; color:var(--text); font-size:14.5px; }
+  .file-detail li + li{ margin-top:8px; }
+  .file-detail .detail-inner{ border-top:1px dashed var(--line); padding-top:16px; }
+
+  /* ---------- KARYA WEB (browser mock) ---------- */
+  #karya{ background:var(--paper); }
+  .browser-mock{
+    border-radius:14px; overflow:hidden; border:1px solid var(--line);
+    box-shadow:0 20px 44px rgba(18,48,46,0.14);
+    background:#EEF0FA;
+    max-width:820px;
+  }
+  .browser-bar{
+    display:flex; align-items:center; gap:8px;
+    background:#E2E7E1; padding:12px 16px;
+  }
+  .browser-bar .dot{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .browser-url{
+    margin-left:12px; background:#FBFBF8; border-radius:999px; padding:5px 16px;
+    font-family:'Space Mono', monospace; font-size:11.5px; color:var(--muted);
+    flex:1;
+  }
+  .browser-body{ padding:0 0 22px; }
+
+  /* replica of the live PLB dosen page look */
+  .dosen-hero{
+    background:linear-gradient(135deg,#3E2470,#4B2C86);
+    color:#fff; text-align:center; padding:26px 20px 30px;
+  }
+  .dosen-hero h4{ font-family:'Fraunces', serif; font-size:21px; margin:0; color:#fff; }
+  .dosen-hero .rule{ width:56px; height:2px; background:rgba(255,255,255,0.4); margin:12px auto; position:relative; }
+  .dosen-hero .rule::after{ content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:7px; height:7px; border-radius:50%; background:#E2A63B; }
+  .dosen-hero p{ font-size:12.5px; color:rgba(255,255,255,0.75); margin:0; }
+
+  .dosen-cards{ padding:18px 18px 4px; display:flex; flex-direction:column; gap:14px; }
+  .dosen-card{
+    background:#fff; border-radius:12px; padding:16px 18px;
+    display:flex; align-items:center; gap:16px;
+    box-shadow:0 6px 16px rgba(62,36,112,0.08);
+  }
+  .dosen-avatar{
+    width:56px; height:56px; border-radius:10px; flex:none;
+    background:linear-gradient(160deg,#5B6EAE,#33406E);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-family:'Fraunces', serif; font-weight:600; font-size:18px;
+  }
+  .dosen-main{ flex:1; min-width:0; }
+  .dosen-name-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .dosen-name-row .dosen-name{ font-family:'Fraunces', serif; font-weight:600; font-size:15px; color:#1B2A5B; }
+  .dosen-badge{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:10.5px;
+    background:#F7E7C7; color:#8A5A16; padding:3px 12px; border-radius:999px;
+  }
+  .dosen-meta{
+    display:grid; grid-template-columns:1fr 1fr; gap:3px 18px;
+    margin-top:8px; font-size:11.5px; color:#4A5170;
+  }
+  .dosen-meta span b{ color:#242c4d; }
+  .dosen-edu{ margin-top:6px; font-size:10.5px; color:#8891AB; }
+  .dosen-btns{ display:flex; flex-direction:column; gap:6px; flex:none; }
+  .dosen-btn{
+    font-family:'Inter',sans-serif; font-size:10.5px; font-weight:600;
+    padding:6px 14px; border-radius:8px; text-align:center; white-space:nowrap;
+    border:1px solid var(--line); color:#3A4160; background:#fff;
+  }
+  .dosen-btn.sinta{ border-color:#E2A63B; color:#B4720F; }
+  .dosen-btn.scopus{ border-color:#AFC2E8; color:#2A5AAE; background:#EEF3FD; }
+  .dosen-more{
+    font-style:italic; color:var(--muted); font-size:12px;
+    text-align:center; padding:8px 18px 6px;
+  }
+  @media (max-width:640px){
+    .dosen-card{ flex-wrap:wrap; }
+    .dosen-meta{ grid-template-columns:1fr; }
+    .dosen-btns{ flex-direction:row; width:100%; }
+  }
+
+  /* ---------- BERITA ---------- */
+  #berita{ background:var(--paper-2); }
+  .berita-tabs{ display:flex; gap:10px; margin-bottom:26px; }
+  .berita-tab{
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.03em;
+    padding:11px 20px; border-radius:999px; border:1px solid var(--line);
+    background:var(--card); color:var(--muted); cursor:pointer;
+  }
+  .berita-tab.active{ background:var(--ink); color:var(--accent-dim); border-color:var(--ink); }
+  .berita-tab:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .berita-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  @media (max-width:760px){ .berita-grid{ grid-template-columns:1fr; } }
+  .berita-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; display:flex; flex-direction:column; gap:10px;
+    text-decoration:none; color:inherit;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .berita-card:hover{ transform:translateY(-3px); box-shadow:0 14px 30px rgba(18,48,46,0.12); }
+  .berita-card .role-tag{
+    font-family:'Space Mono', monospace; font-size:10px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--ink); background:var(--accent-dim);
+    width:fit-content; padding:4px 10px; border-radius:999px;
+  }
+  .berita-card h3{ font-size:16.5px; line-height:1.35; }
+  .berita-card p{ font-size:13px; color:var(--muted); margin:0; }
+  .berita-card .link-out{ font-family:'Space Mono', monospace; font-size:11px; color:var(--ink); margin-top:auto; }
+
+  /* ---------- POETRY ---------- */
+  #poetry{
+    background:var(--ink);
+    color:#EFE7EC;
+    position:relative;
+  }
+  #poetry .sec-head p, #poetry .eyebrow{ color:#C9B8C4; }
+  #poetry .sec-head h2{ color:#fff; }
+  .poem-layout{ display:grid; grid-template-columns: 0.95fr 1.05fr; gap:50px; align-items:center; }
+  @media (max-width:820px){ .poem-layout{ grid-template-columns:1fr; } }
+  .notebook{
+    background:#FBF6F8;
+    color:#2A1B24;
+    border-radius:4px;
+    padding:38px 34px;
+    transform:rotate(-2.2deg);
+    box-shadow:0 24px 48px rgba(0,0,0,0.35);
+    position:relative;
+    font-family:'Fraunces', serif;
+  }
+  .notebook::before{
+    content:"";
+    position:absolute; left:26px; top:0; bottom:0; width:1px;
+    background:rgba(115,58,87,0.25);
+  }
+  .notebook .quote-mark{ font-family:'Fraunces', serif; font-size:54px; color:var(--plum); line-height:1; }
+  .notebook p{
+    font-style:italic; font-size:19px; line-height:1.6; margin:10px 0 0 18px; color:#3A2530;
+  }
+  .notebook .sign{ margin-top:22px; margin-left:18px; font-family:'Space Mono', monospace; font-style:normal; font-size:11.5px; color:var(--plum); letter-spacing:0.05em; }
+  .poem-copy .eyebrow{ margin-bottom:14px; display:block; }
+  .poem-copy h3{ color:#fff; font-size:26px; margin-bottom:14px; }
+  .poem-copy p.body-text{ color:#D9CCD4; font-size:15px; max-width:480px; }
+  .blog-btn{
+    margin-top:26px;
+  }
+
+  /* ---------- ORG GRID ---------- */
+  #org{ background:var(--paper); }
+  .org-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  @media (max-width:760px){ .org-grid{ grid-template-columns:1fr; } }
+  .org-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px;
+  }
+  .org-card h3{ font-size:18px; }
+  .org-card .period{ font-family:'Space Mono', monospace; font-size:11px; color:var(--muted); margin:6px 0 14px; display:block; }
+  .org-card ul{ margin:0; padding-left:18px; font-size:14px; color:var(--text); }
+  .org-card li+li{ margin-top:6px; }
+
+  /* ---------- SKILLS ---------- */
+  #skills{ background:var(--paper-2); }
+  .skill-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:820px){ .skill-cols{ grid-template-columns:1fr; } }
+  .skill-col{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
+  .skill-col h3{ font-size:16px; display:flex; align-items:center; gap:10px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .chip{
+    font-family:'Space Mono', monospace; font-size:11.5px;
+    background:var(--paper-2); border:1px solid var(--line);
+    padding:7px 12px; border-radius:999px; color:var(--text);
+  }
+  #skills .skill-col:nth-child(2) .chip{ background:var(--paper); }
+
+  /* ---------- LANGUAGES ---------- */
+  .lang-block{ margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px 26px 10px; }
+  .lang-block h3{ font-size:16px; display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+  .lang-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  @media (max-width:820px){ .lang-grid{ grid-template-columns:repeat(2,1fr); } }
+  .lang-item{ padding-bottom:16px; }
+  .lang-flag{ font-size:22px; }
+  .lang-name{ font-family:'Fraunces', serif; font-size:15.5px; color:var(--ink); margin-top:8px; display:block; }
+  .lang-tag{ font-family:'Space Mono', monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); }
+  .lang-meter{ margin-top:10px; height:6px; border-radius:99px; background:var(--paper-2); overflow:hidden; }
+  .lang-meter i{ display:block; height:100%; border-radius:99px; background:var(--accent); }
+  .lang-item[data-level="native"] .lang-meter i{ width:100%; background:var(--plum); }
+  .lang-item[data-level="basic"] .lang-meter i{ width:32%; }
+
+  /* ---------- EDUCATION TIMELINE ---------- */
+  #education{ background:var(--paper); }
+  .timeline{ position:relative; padding-left:28px; border-left:2px solid var(--line); }
+  .t-item{ position:relative; padding-bottom:34px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:""; position:absolute; left:-34px; top:4px;
+    width:12px; height:12px; border-radius:50%; background:var(--accent);
+    border:3px solid var(--paper);
+    box-shadow:0 0 0 2px var(--accent);
+  }
+  .t-item h3{ font-size:17px; }
+  .t-item .period{ font-family:'Space Mono', monospace; font-size:11px; color:var(--muted); margin:4px 0 8px; display:block; }
+  .t-item p{ font-size:14px; color:var(--text); margin:0; }
+
+  .cert-list{ margin-top:44px; }
+  .cert-list h3{ font-size:16px; margin-bottom:16px; }
+  .cert-item{
+    display:flex; gap:14px; align-items:flex-start;
+    padding:14px 0; border-top:1px dashed var(--line);
+    font-size:14px;
+  }
+  .cert-item:first-of-type{ border-top:none; }
+  .cert-item .stamp-mini{
+    font-family:'Space Mono', monospace; font-size:10px; color:var(--muted);
+    border:1px solid var(--line); border-radius:6px; padding:3px 7px; white-space:nowrap;
+  }
+
+  /* ---------- FOOTER ---------- */
+  #contact{
+    background:var(--ink); color:#F1F4F1; text-align:left;
+  }
+  #contact h2{ color:#fff; font-size:clamp(30px,5vw,52px); }
+  #contact p.tag{ color:#C9D7D3; margin-top:14px; max-width:520px; }
+  .contact-grid{ display:flex; flex-wrap:wrap; gap:34px; margin-top:44px; }
+  .contact-item{ }
+  .contact-item .k{ font-family:'Space Mono', monospace; font-size:10.5px; color:var(--accent-dim); letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:6px;}
+  .contact-item a, .contact-item span{ font-size:15px; color:#fff; text-decoration:none; }
+  .contact-item a:hover{ color:var(--accent); }
+  .copy-btn{
+    background:none; border:1px solid rgba(255,255,255,0.3); color:#fff;
+    font-family:'Space Mono', monospace; font-size:11px; border-radius:999px;
+    padding:4px 10px; margin-left:10px; cursor:pointer;
+  }
+  .copy-btn:hover{ background:rgba(255,255,255,0.1); }
+  footer.note{
+    padding:26px 0 40px; font-family:'Space Mono', monospace; font-size:11px;
+    color:#7FA098; border-top:1px solid rgba(255,255,255,0.12); margin-top:56px;
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#hero" class="active">Beranda</a>
+  <a href="#about">Tentang</a>
+  <a href="#experience">Berkas</a>
+  <a href="#karya">Karya Web</a>
+  <a href="#berita">Berita</a>
+  <a href="#poetry">Puisi</a>
+  <a href="#org">Organisasi</a>
+  <a href="#skills">Keterampilan</a>
+  <a href="#education">Pendidikan</a>
+  <a href="#contact">Kontak</a>
+</nav>
+
+<section id="hero">
+  <div class="stamp">BERKAS<br>RESMI<br>★ 2026 ★</div>
+  <div class="wrap">
+    <span class="kicker">Portofolio Pribadi</span>
+    <h1>Lina Nur Laili</h1>
+    <div id="role-line"><span id="role-text"></span><span class="cursor">&nbsp;</span></div>
+    <p class="desc">Mahasiswa Pendidikan Luar Biasa UNESA yang menulis, mendampingi, dan mengelola cerita — dari ruang terapi anak berkebutuhan khusus, ruang redaksi kampus, hingga buku catatan puisi pribadi.</p>
+    <div class="cta-row">
+      <a href="#experience" class="btn btn-primary">Buka Berkas Pengalaman ↓</a>
+      <a href="https://catatanlinaaa.blogspot.com/" target="_blank" rel="noopener" class="btn btn-ghost">Baca Blog Puisi ↗</a>
+    </div>
+    <div class="contact-chips">
+      <a href="tel:083155934249">☎ 0831-5593-4249</a>
+      <a href="mailto:linanurlaili24@gmail.com">✉ linanurlaili24@gmail.com</a>
+      <a href="#education">📍 Surabaya, Jawa Timur</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <span class="eyebrow">Tentang</span>
+      <h2 style="margin-top:10px;">Satu mahasiswa, banyak berkas kerja.</h2>
+      <p style="margin-top:22px;">Mahasiswa aktif Program Studi Pendidikan Luar Biasa di Universitas Negeri Surabaya dengan pengalaman di bidang disabilitas, jurnalistik, desain grafis, kepemimpinan, serta asisten psikolog dan dokter tumbuh kembang anak.</p>
+      <p>Saat ini aktif sebagai Reporter di Humas Fakultas Ilmu Pendidikan UNESA dan Humas di Pusat Unggulan Iptek Disabilitas (PUID) UNESA, sekaligus mengelola website Program Studi S1 PLB UNESA dan menuliskan puisi di blog pribadi.</p>
+    </div>
+    <div class="stat-stack">
+      <div class="stat-card"><div class="num">3.90</div><div class="label">IPK BERJALAN</div></div>
+      <div class="stat-card"><div class="num">7+</div><div class="label">PERAN & BERKAS AKTIF</div></div>
+      <div class="stat-card"><div class="num">2023</div><div class="label">MULAI AKTIF BERORGANISASI</div></div>
+      <div class="stat-card"><div class="num">3</div><div class="label">JURNAL & WEBSITE DIKELOLA</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Berkas Pengalaman</span>
+      <h2>Klik berkas untuk membaca detailnya.</h2>
+      <p>Ditata seperti map kerja — satu peran, satu berkas, satu cerita.</p>
+    </div>
+    <div class="file-grid" id="file-grid"><!-- injected by JS --></div>
+  </div>
+</section>
+
+<section id="karya">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Karya Digital</span>
+      <h2>Halaman Dosen — Website Prodi S1 PLB UNESA</h2>
+      <p>Salah satu halaman yang dikelola dan ditata langsung olehnya di website resmi Program Studi S1 Pendidikan Luar Biasa UNESA.</p>
+    </div>
+    <div class="browser-mock">
+      <div class="browser-bar">
+        <span class="dot" style="background:#EF6A5D"></span>
+        <span class="dot" style="background:#F4BD4B"></span>
+        <span class="dot" style="background:#61C454"></span>
+        <span class="browser-url">plb.fip.unesa.ac.id/page/dosen</span>
+      </div>
+      <div class="browser-body">
+        <div class="dosen-hero">
+          <h4>Daftar Dosen Program Studi PLB</h4>
+          <div class="rule"></div>
+          <p>Fakultas Ilmu Pendidikan Universitas Negeri Surabaya</p>
+        </div>
+        <div class="dosen-cards">
+          <div class="dosen-card">
+            <div class="dosen-avatar">SM</div>
+            <div class="dosen-main">
+              <div class="dosen-name-row">
+                <span class="dosen-name">Prof. Dr. Siti Masitoh, M.Pd.</span>
+                <span class="dosen-badge">Guru Besar</span>
+              </div>
+              <div class="dosen-meta">
+                <span>📌 NIP : <b>195703101984032001</b></span>
+                <span>✉ sitimasitoh@unesa.ac.id</span>
+                <span>👤 NIDN : <b>10035705</b></span>
+                <span>🏢 Gedung O6 Lt. 2, PLB FIP UNESA</span>
+                <span>🎓 Bidang Keahlian: <b>Teknologi Pembelajaran ABK</b></span>
+              </div>
+              <div class="dosen-edu">S1 IKIP | S2 Universitas Negeri Malang | S3 Universitas Negeri Surabaya</div>
+            </div>
+            <div class="dosen-btns">
+              <span class="dosen-btn">📄 Lihat Profil</span>
+              <span class="dosen-btn sinta">Sinta</span>
+              <span class="dosen-btn scopus">🔍 Scopus</span>
+            </div>
+          </div>
+
+          <div class="dosen-card">
+            <div class="dosen-avatar">B</div>
+            <div class="dosen-main">
+              <div class="dosen-name-row">
+                <span class="dosen-name">Prof. Dr. Budiyanto, M.Pd.</span>
+                <span class="dosen-badge">Guru Besar</span>
+              </div>
+              <div class="dosen-meta">
+                <span>📌 NIP : <b>195610191982031002</b></span>
+                <span>✉ budiyanto@unesa.ac.id</span>
+                <span>👤 NIDN : <b>0019105607</b></span>
+                <span>🏢 Gedung O6 Lt. 2, PLB FIP UNESA</span>
+                <span>🎓 Bidang Keahlian: <b>Pendidikan Inklusif</b></span>
+              </div>
+              <div class="dosen-edu">S1 Universitas Sebelas Maret | S2–S3 Universitas Pendidikan Indonesia</div>
+            </div>
+            <div class="dosen-btns">
+              <span class="dosen-btn">📄 Lihat Profil</span>
+              <span class="dosen-btn sinta">Sinta</span>
+              <span class="dosen-btn scopus">🔍 Scopus</span>
+            </div>
+          </div>
+
+          <div class="dosen-card">
+            <div class="dosen-avatar">WW</div>
+            <div class="dosen-main">
+              <div class="dosen-name-row">
+                <span class="dosen-name">Dr. Wiwik Widajati, M.Pd.</span>
+                <span class="dosen-badge">Lektor Kepala</span>
+              </div>
+              <div class="dosen-meta">
+                <span>📌 NIDN : <b>0009085906</b></span>
+                <span>✉ wiwikwidajati@unesa.ac.id</span>
+                <span>🏢 Gedung O6 Lt. 2, PLB FIP UNESA</span>
+                <span>🎓 Bidang Keahlian: <b>Ortopedagogik Anak Tunagrahita</b></span>
+              </div>
+            </div>
+            <div class="dosen-btns">
+              <span class="dosen-btn">📄 Lihat Profil</span>
+              <span class="dosen-btn sinta">Sinta</span>
+              <span class="dosen-btn scopus">🔍 Scopus</span>
+            </div>
+          </div>
+
+          <div class="dosen-more">+ 22 profil dosen lainnya, lengkap dengan NIP/NIDN, bidang keahlian & tautan CV/Sinta/Scopus</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:22px;">
+      <a href="https://plb.fip.unesa.ac.id/page/dosen" target="_blank" rel="noopener" class="btn btn-primary">Buka Halaman Asli ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="berita">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Contoh Liputan</span>
+      <h2>Berita di Website FIP UNESA</h2>
+      <p>Beberapa berita resmi fip.unesa.ac.id yang ia tulis sebagai penulis, dan yang ia sunting sebagai editor.</p>
+    </div>
+    <div class="berita-tabs">
+      <button class="berita-tab active" data-tab="penulis">Sebagai Penulis</button>
+      <button class="berita-tab" data-tab="editor">Sebagai Editor</button>
+    </div>
+    <div class="berita-panels" id="berita-panels"></div>
+  </div>
+</section>
+
+<section id="poetry">
+  <div class="wrap poem-layout">
+    <div class="notebook">
+      <div class="quote-mark">&ldquo;</div>
+      <p>Kata-kata yang tak sempat diucap, kutitipkan pada baris demi baris.</p>
+      <div class="sign">— catatan pribadi, Lina</div>
+    </div>
+    <div class="poem-copy">
+      <span class="eyebrow">Berkas Pribadi</span>
+      <h3>Penulis Puisi — Catatan Lina</h3>
+      <p class="body-text">Di luar tulisan jurnalistik dan laporan kerja, Lina menuliskan puisi-puisi pribadi dan membagikannya lewat blog "Catatan Lina". Ruang ini menjadi tempatnya menyimpan refleksi, rasa, dan pengamatan sehari-hari dalam bentuk yang lebih personal.</p>
+      <a href="https://catatanlinaaa.blogspot.com/" target="_blank" rel="noopener" class="btn btn-primary blog-btn">Kunjungi catatanlinaaa.blogspot.com ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="org">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Organisasi & Kepanitiaan</span>
+      <h2>Kontribusi di luar peran utama.</h2>
+    </div>
+    <div class="org-grid" id="org-grid"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Keterampilan</span>
+      <h2>Teknis, komputasional, dan personal.</h2>
+    </div>
+    <div class="skill-cols" id="skill-cols"></div>
+
+    <div class="lang-block">
+      <h3>🌐 Bahasa</h3>
+      <div class="lang-grid">
+        <div class="lang-item" data-level="native">
+          <span class="lang-flag">🇮🇩</span>
+          <span class="lang-name">Bahasa Indonesia</span>
+          <span class="lang-tag">Bahasa Ibu</span>
+          <div class="lang-meter"><i></i></div>
+        </div>
+        <div class="lang-item" data-level="basic">
+          <span class="lang-flag">🇬🇧</span>
+          <span class="lang-name">Bahasa Inggris</span>
+          <span class="lang-tag">Dasar</span>
+          <div class="lang-meter"><i></i></div>
+        </div>
+        <div class="lang-item" data-level="basic">
+          <span class="lang-flag">🇨🇳</span>
+          <span class="lang-name">Bahasa Mandarin</span>
+          <span class="lang-tag">Dasar</span>
+          <div class="lang-meter"><i></i></div>
+        </div>
+        <div class="lang-item" data-level="basic">
+          <span class="lang-flag">🤟</span>
+          <span class="lang-name">BISINDO</span>
+          <span class="lang-tag">Dasar — Bahasa Isyarat Indonesia</span>
+          <div class="lang-meter"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Pendidikan</span>
+      <h2>Jejak akademik & sertifikasi.</h2>
+    </div>
+    <div class="about-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="timeline" id="timeline"></div>
+      <div class="cert-list">
+        <h3>Sertifikat & Pelatihan</h3>
+        <div id="cert-items"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Mari berkolaborasi.</h2>
+    <p class="tag">Terbuka untuk kerja sama di bidang pendidikan inklusif, jurnalistik kampus, maupun proyek kepenulisan.</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="k">Telepon</span>
+        <a href="tel:083155934249">0831-5593-4249</a>
+      </div>
+      <div class="contact-item">
+        <span class="k">Email</span>
+        <span id="email-text">linanurlaili24@gmail.com</span>
+        <button class="copy-btn" id="copy-email">salin</button>
+      </div>
+      <div class="contact-item">
+        <span class="k">Lokasi</span>
+        <span>Surabaya, Jawa Timur</span>
+      </div>
+      <div class="contact-item">
+        <span class="k">LinkedIn</span>
+        <a href="https://acesse.one/linkedinLina" target="_blank" rel="noopener">acesse.one/linkedinLina</a>
+      </div>
+      <div class="contact-item">
+        <span class="k">Blog Puisi</span>
+        <a href="https://catatanlinaaa.blogspot.com/" target="_blank" rel="noopener">catatanlinaaa.blogspot.com</a>
+      </div>
+    </div>
+    <footer class="note">Portofolio interaktif — dibuat 2026. Berkas CV lengkap tersedia atas permintaan.</footer>
+  </div>
+</section>
+
+<script>
+// ---------- Rotating role line ----------
+const roles = ["Reporter FIP UNESA.", "Tutor Privat.", "Editor Jurnal & Berita.", "Asisten Terapis & Psikolog.", "Pengelola Web Prodi PLB.", "Penulis Puisi."];
+const roleEl = document.getElementById('role-text');
+let ri = 0, ci = 0, deleting = false;
+function typeLoop(){
+  const current = roles[ri];
+  if(!deleting){
+    ci++;
+    roleEl.textContent = current.slice(0, ci);
+    if(ci === current.length){ deleting = true; setTimeout(typeLoop, 1400); return; }
+  } else {
+    ci--;
+    roleEl.textContent = current.slice(0, ci);
+    if(ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
+  }
+  setTimeout(typeLoop, deleting ? 35 : 65);
+}
+typeLoop();
+
+// ---------- Data ----------
+const files = [
+  { icon:"✎", tag:"BERKAS 01", title:"Tutor Privat", period:"2024 — 2025",
+    items:[
+      "Peserta Didik Berkebutuhan Khusus (Kelas XI): mengajar matematika kehidupan (uang, jam, hitung dasar), menyusun materi tiap pertemuan, membuat laporan perkembangan PDBK.",
+      "Peserta Didik TK (Calistung), Ramadhan 2026: menyusun materi ajar tiap pertemuan, menjadi guru yang kreatif dan adaptif.",
+      "Peserta Didik PAUD & TK: menyusun materi ajar tiap pertemuan dan menghadirkan metode belajar kreatif.",
+      "Shadow Teacher Pengganti (07 November 2024): mendampingi sekolah & ekstrakurikuler, memberikan kegiatan belajar yang disukai anak."
+    ]},
+  { icon:"📰", tag:"BERKAS 02", title:"Reporter — Humas FIP UNESA", period:"2023 — Sekarang",
+    items:[
+      "Koordinator PIC seluruh divisi (Jurnalis, Desain Grafis, Konten Kreator, Broadcasting).",
+      "PIC sekaligus koordinator divisi jurnalistik.",
+      "Menyusun jadwal liputan reporter fakultas.",
+      "Menulis dan mengunggah berita di website fakultas.",
+      "Penulis majalah FIP UNESA."
+    ]},
+  { icon:"✍️", tag:"BERKAS 03", title:"Editor & Layout Jurnal", period:"2024 — Sekarang",
+    items:[
+      "Layout artikel siap terbit — International Disability Innovation Journal (IDIJ).",
+      "Layout artikel, editor jurnal, dan contact person — GRAB KIDS: Journal of Special Education Need.",
+      "Menyunting berita sebelum dipublikasikan di website Humas PUID UNESA."
+    ]},
+  { icon:"🎬", tag:"BERKAS 04", title:"Penulis Narasi Video", period:"2023 — Sekarang",
+    items:[
+      "Menulis narasi video untuk peringatan hari-hari besar FIP UNESA.",
+      "Menyusun naskah pendukung konten broadcasting fakultas."
+    ]},
+  { icon:"🧩", tag:"BERKAS 05", title:"Klinik Tumbuh Kembang Anak", period:"Ags 2025 — Sekarang",
+    items:[
+      "Shadow di Klinik Tumbuh Kembang Anak (26 Ags – 20 Des 2025): shadowing pasien pada terapi perilaku, okupasi, wicara, sensori integrasi & fisioterapi; menyusun laporan pasien dan laporan evaluasi; membuat media terapi; menjadi admin pengganti.",
+      "Asisten Psikolog & Dokter Tumbuh Kembang Anak (2025–sekarang): membantu layanan asesmen, menghandle pasien selama wawancara psikolog dengan orang tua, memberikan contoh langsung saat tes berlangsung."
+    ]},
+  { icon:"🖥️", tag:"BERKAS 06", title:"Pengelola Web Prodi S1 PLB UNESA", period:"Aktif",
+    items:[
+      "Mengelola dan memperbarui konten website Program Studi S1 Pendidikan Luar Biasa UNESA, termasuk halaman Dosen (lihat pratinjau di bagian \"Karya Web\").",
+      "Turut menjaga tampilan dan informasi akademik program studi tetap termutakhir.",
+      "Melengkapi pengalaman pengelolaan website di tingkat fakultas (Humas FIP) dan pusat kajian (PUID)."
+    ]},
+  { icon:"🏛️", tag:"BERKAS 07", title:"Humas PUID UNESA", period:"Aktif",
+    items:[
+      "Pengelola website Pusat Unggulan Iptek Disabilitas (PUID) UNESA.",
+      "Menulis berita untuk website PUID UNESA.",
+      "Menyunting berita sebelum publikasi."
+    ]},
+];
+
+const fileGrid = document.getElementById('file-grid');
+files.forEach((f, idx) => {
+  const el = document.createElement('div');
+  el.className = 'file';
+  el.innerHTML = `
+    <div class="file-tab">${f.tag}</div>
+    <button class="file-toggle" aria-expanded="false">
+      <div class="file-title">
+        <div class="file-icon">${f.icon}</div>
+        <div class="file-heading">
+          <h3>${f.title}</h3>
+          <span class="period">${f.period}</span>
+        </div>
+      </div>
+      <span class="chevron">⌄</span>
+    </button>
+    <div class="file-detail">
+      <div class="detail-inner">
+        <ul>${f.items.map(it => `<li>${it}</li>`).join('')}</ul>
+      </div>
+    </div>`;
+  const btn = el.querySelector('.file-toggle');
+  const detail = el.querySelector('.file-detail');
+  btn.addEventListener('click', () => {
+    const isOpen = el.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(isOpen));
+    detail.style.maxHeight = isOpen ? detail.scrollHeight + 40 + 'px' : '0px';
+  });
+  fileGrid.appendChild(el);
+});
+
+// ---------- Org ----------
+const orgs = [
+  { title:"Humas FIP UNESA", period:"2023 — Sekarang", items:["Koordinator PIC seluruh divisi kehumasan","Mengatur jadwal liputan & menulis berita"] },
+  { title:"Humas PUID UNESA", period:"Aktif", items:["Pengelola website PUID UNESA","Menulis & menyunting berita sebelum publish"] },
+  { title:"Kepanitiaan PDD", period:"2024 — 2025", items:["Hari Disabilitas Internasional UNESA (2024 & 2025)","Pameran Media Pembelajaran PLB UNESA (2024)"] },
+  { title:"Media Jaringan", period:"2025", items:["Inagurasi Garda UNESA"] },
+];
+const orgGrid = document.getElementById('org-grid');
+orgs.forEach(o => {
+  const el = document.createElement('div');
+  el.className = 'org-card';
+  el.innerHTML = `<h3>${o.title}</h3><span class="period">${o.period}</span><ul>${o.items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+  orgGrid.appendChild(el);
+});
+
+// ---------- Skills ----------
+const skillCols = [
+  { title:"🖋️ Teknis", chips:["Jurnalis & script writer","Penyunting naskah","Pengelola website","Fotografi","Shadow teacher"] },
+  { title:"💻 Komputasional", chips:["Microsoft Office","Google Workspace","Canva","Open Journal System (OJS)"] },
+  { title:"🤝 Personal", chips:["Public speaking","Kepemimpinan & koordinasi tim","Manajemen waktu","Problem solving","Kolaborasi lintas divisi"] },
+];
+const skillWrap = document.getElementById('skill-cols');
+skillCols.forEach(c => {
+  const el = document.createElement('div');
+  el.className = 'skill-col';
+  el.innerHTML = `<h3>${c.title}</h3><div class="chip-row">${c.chips.map(ch=>`<span class="chip">${ch}</span>`).join('')}</div>`;
+  skillWrap.appendChild(el);
+});
+
+// ---------- Timeline ----------
+const edu = [
+  { title:"Universitas Negeri Surabaya", period:"2023 — Sekarang", desc:"S1 Pendidikan Luar Biasa — IPK 3.90" },
+  { title:"MAN 2 Jember", period:"2020 — 2023", desc:"Jurusan IPA. Mengikuti kelas desain grafis kerja sama dengan Institut Teknologi Sepuluh Nopember (ITS)." },
+];
+const tl = document.getElementById('timeline');
+edu.forEach(e => {
+  const el = document.createElement('div');
+  el.className = 't-item';
+  el.innerHTML = `<h3>${e.title}</h3><span class="period">${e.period}</span><p>${e.desc}</p>`;
+  tl.appendChild(el);
+});
+
+const certs = [
+  { name:"Pelatihan Mengolah Data Menggunakan Microsoft Excel & Google Sheets", org:"Prakerja x Bisa Mahir", year:"2024" },
+  { name:"Pelatihan Jurnalistik dan Pengelolaan Media Sosial", org:"FIP UNESA", year:"2023" },
+  { name:"Pelatihan Kepemimpinan Dasar (LKMM-TD)", org:"HMP PLB UNESA", year:"2023" },
+  { name:"Pelatihan Sistem Isyarat Bahasa Indonesia (SIBI)", org:"HMP PLB UNESA", year:"2023" },
+];
+const certWrap = document.getElementById('cert-items');
+certs.forEach(c => {
+  const el = document.createElement('div');
+  el.className = 'cert-item';
+  el.innerHTML = `<span class="stamp-mini">${c.year}</span><span>${c.name} — <em>${c.org}</em></span>`;
+  certWrap.appendChild(el);
+});
+
+// ---------- Berita (news) tabs ----------
+const berita = {
+  penulis: [
+    {
+      title: "Dari Buku Tebal ke Layar Digital: Potret Perubahan Gaya Belajar Mahasiswa dari 90-an hingga Kini",
+      desc: "Liputan reflektif tentang transformasi gaya belajar mahasiswa, dari era buku dan catatan manual di tahun 90-an menuju kebiasaan belajar serba digital saat ini.",
+      url: "https://fip.unesa.ac.id/dari-buku-tebal-ke-layar-digital-potret-perubahan-gaya-belajar-mahasiswa-dari-90-an-hingga-kini"
+    },
+    {
+      title: "Dekan FIP UNESA Hadiri Edufair Disability Expo 2023",
+      desc: "Liputan kehadiran Dekan FIP UNESA dalam acara Edufair Disability Expo 2023 bertema \"Inclusive Horizons\", bagian dari rangkaian Dies Natalis UNESA ke-59.",
+      url: "https://fip.unesa.ac.id/dekan-fip-unesa-hadiri-edufair-disability-expo-2023/"
+    },
+    {
+      title: "FIP UNESA Gelar Karya 2025: Tampilkan 5.807 Karya Mahasiswa dan Perkuat Sinergi dengan Mitra Pendidikan",
+      desc: "Liputan ajang Gelar Karya FIP UNESA yang menampilkan ribuan karya mahasiswa dari seluruh program studi sekaligus memperkuat sinergi dengan mitra pendidikan.",
+      url: "https://fip.unesa.ac.id/fip-unesa-gelar-karya-2025-tampilkan-5-807-karya-mahasiswa-dan-perkuat-sinergi-dengan-mitra-pendidikan/"
+    },
+    {
+      title: "MP FIP UNESA Tutup Sesi Ketiga Lecture Exchange dengan Prof. Faizal",
+      desc: "Liputan penutupan sesi lecture exchange Program Studi Manajemen Pendidikan bersama pakar publikasi internasional dari Universitas Malaya.",
+      url: "https://fip.unesa.ac.id/mp-fip-unesa-tutup-sesi-ketiga-lecture-exchange-dengan-prof-faizal-tingkatkan-kualitas-publikasi-jurnal-internasional/"
+    },
+  ],
+  editor: [
+    {
+      title: "Senjata Inovasi atau Ancaman Karakter di Era Digital?",
+      desc: "Menyunting artikel opini tentang peran teknologi digital dalam membentuk karakter generasi muda di tengah transformasi digital.",
+      url: "https://fip.unesa.ac.id/senjata-inovasi-atau-ancaman-karakter-di-era-digital/"
+    },
+    {
+      title: "Semarak Bulan Pendidikan 2026: FIP UNESA Resmikan Auditorium dan Gelar Karya Berdampak",
+      desc: "Menyunting liputan peresmian auditorium baru serta gelar karya mahasiswa dalam rangkaian Bulan Pendidikan FIP UNESA 2026.",
+      url: "https://fip.unesa.ac.id/semarak-bulan-pendidikan-2026-fip-unesa-resmikan-auditorium-dan-gelar-karya-berdampak/"
+    },
+    {
+      title: "Kuliah Tamu Kajian Kurikulum Bahas Analisis Kebutuhan dan Peluang Profesi",
+      desc: "Menyunting liputan kuliah tamu Program Studi Teknologi Pendidikan bersama Universitas Pendidikan Indonesia (UPI).",
+      url: "https://fip.unesa.ac.id/kuliah-tamu-kajian-kurikulum-bahas-analisis-kebutuhan-dan-peluang-profesi/"
+    },
+    {
+      title: "PGSD FIP UNESA Berkolaborasi dengan UNP Tingkatkan Kualitas Pendidikan melalui Kuliah Tamu",
+      desc: "Menyunting liputan kuliah tamu hybrid Program Studi PGSD bersama dosen tamu dari Universitas Negeri Padang.",
+      url: "https://fip.unesa.ac.id/pgsd-fip-unesa-berkolaborasi-dengan-unp-tingkatkan-kualitas-pendidikan-melalui-kuliah-tamu/"
+    },
+  ]
+};
+const beritaPanels = document.getElementById('berita-panels');
+function renderBerita(tab){
+  const list = berita[tab];
+  const roleLabel = tab === 'penulis' ? 'Penulis' : 'Editor';
+  beritaPanels.innerHTML = `<div class="berita-grid">${list.map(b => `
+    <a class="berita-card" href="${b.url}" target="_blank" rel="noopener">
+      <span class="role-tag">${roleLabel}</span>
+      <h3>${b.title}</h3>
+      <p>${b.desc}</p>
+      <span class="link-out">fip.unesa.ac.id ↗</span>
+    </a>`).join('')}</div>`;
+}
+renderBerita('penulis');
+document.querySelectorAll('.berita-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.berita-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderBerita(btn.dataset.tab);
+  });
+});
+
+// ---------- Nav active state ----------
+const navLinks = Array.from(document.querySelectorAll('#nav a'));
+const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const id = '#' + entry.target.id;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => s && observer.observe(s));
+
+// ---------- Copy email ----------
+document.getElementById('copy-email').addEventListener('click', async () => {
+  const btn = document.getElementById('copy-email');
+  try{
+    await navigator.clipboard.writeText('linanurlaili24@gmail.com');
+    btn.textContent = 'tersalin ✓';
+    setTimeout(()=> btn.textContent = 'salin', 1800);
+  }catch(e){
+    btn.textContent = 'gagal';
+    setTimeout(()=> btn.textContent = 'salin', 1800);
+  }
+});
+</script>
+</body>
+</html>
